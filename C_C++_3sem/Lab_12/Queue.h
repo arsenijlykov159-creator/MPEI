@@ -54,78 +54,19 @@ public:
 	Queue() = default;
 	~Queue() { clear(); }
 
-	Queue(const Queue& q) {
-		if (q.isEmpty()) return;
-
-		if (q.m_size == 1) {
-			enqueue(q.peek().value());
-			return;
-		}
-
-		m_capacity = q.m_size;
-		alloc(m_capacity);
-
-		for (Size i{ 0 }; i < q.m_size; ++i) {
-			m_data[i] = q.m_data[i];
-		}
-
-		m_size = q.m_size;
-	}
+	Queue(const Queue& q);
 
 	// присваивание копированием
-	Queue& operator=(const Queue& q) {
-		if (this == &q) return *this;
-
-		auto temp{ q };
-		std::swap(m_data, q.m_data);
-		std::swap(m_size, q.m_size);
-		std::swap(m_capacity, q.m_capacity);
-
-		return *this;
-	}
+	Queue& operator=(const Queue& q);
 
 
-	explicit constexpr Queue(Size size) : m_size{ size }, m_capacity{ size } {
-		alloc(m_capacity);
-
-		for (Size i{ 0 }; i < m_size; ++i) {
-			m_data[i] = {};
-		}
-	}
+	explicit constexpr Queue(Size size);
 
 	// добавление элемента в конец очереди
-	constexpr Queue& enqueue(const T& value) {
-		if (m_capacity == 0) {
-			++m_capacity;
-			alloc(m_capacity);
-		}
-		if (!(m_capacity >= m_size + 1)) {
-			alloc(m_capacity * 2, m_size);
-			m_capacity *= 2;
-		}
-
-		m_data[m_size] = value;
-		++m_size;
-		return *this;
-	}
+	constexpr Queue& enqueue(const T& value);
 
 	// удаление элемента из начала очереди
-	constexpr std::optional<T> dequeue() {
-		if (isEmpty()) return {};
-
-		auto temp{ std::move(*m_data) };
-
-		if (m_size == 1) {
-			clear();
-			return temp;
-		}
-
-		--m_size;
-		for (Size i{ 0 }; i < m_size; ++i) {
-			m_data[i] = std::move(m_data[i + 1]);
-		}
-		return temp;
-	}
+	constexpr std::optional<T> dequeue();
 
 	// проверка на пустоту
 	constexpr bool isEmpty() const { return (m_size == 0); }
@@ -181,6 +122,83 @@ public:
 };
 
 
+template <typename T>
+Queue<T>::Queue(const Queue<T>& q) {
+	if (q.isEmpty()) return;
+
+	if (q.m_size == 1) {
+		enqueue(q.peek().value());
+		return;
+	}
+
+	m_capacity = q.m_size;
+	alloc(m_capacity);
+
+	for (std::size_t i{ 0 }; i < q.m_size; ++i) {
+		m_data[i] = q.m_data[i];
+	}
+
+	m_size = q.m_size;
+}
+
+
+template <typename T>
+Queue<T>& Queue<T>::operator=(const Queue<T>& q) {
+	if (this == &q) return *this;
+
+	auto temp{ q };
+	std::swap(m_data, temp.m_data);
+	std::swap(m_size, temp.m_size);
+	std::swap(m_capacity, temp.m_capacity);
+
+	return *this;
+}
+
+
+template <typename T>
+constexpr Queue<T>::Queue(Queue<T>::Size size) : m_size{ size }, m_capacity{ size } {
+	alloc(m_capacity);
+
+	for (std::size_t i{ 0 }; i < m_size; ++i) {
+		m_data[i] = {};
+	}
+}
+
+
+template <typename T>
+constexpr Queue<T>& Queue<T>::enqueue(const T& value) {
+	if (m_capacity == 0) {
+		++m_capacity;
+		alloc(m_capacity);
+	}
+	if (!(m_capacity >= m_size + 1)) {
+		alloc(m_capacity * 2, m_size);
+		m_capacity *= 2;
+	}
+
+	m_data[m_size] = value;
+	++m_size;
+	return *this;
+}
+
+
+template <typename T>
+constexpr std::optional<T> Queue<T>::dequeue() {
+	if (isEmpty()) return {};
+
+	auto temp{ std::move(*m_data) };
+
+	if (m_size == 1) {
+		clear();
+		return temp;
+	}
+
+	--m_size;
+	for (Size i{ 0 }; i < m_size; ++i) {
+		m_data[i] = std::move(m_data[i + 1]);
+	}
+	return temp;
+}
 
 
 #endif
