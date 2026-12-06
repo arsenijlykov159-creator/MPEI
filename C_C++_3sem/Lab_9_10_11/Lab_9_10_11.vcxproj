@@ -135,7 +135,9 @@
     <ClCompile Include="Matrix.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="IBaseError.h" />
     <ClInclude Include="Matrix.h" />
+    <ClInclude Include="OutOfRange.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

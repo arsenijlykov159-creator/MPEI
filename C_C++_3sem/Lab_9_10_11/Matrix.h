@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <utility>
 #include <numeric>
+#include "OutOfRange.h"
 
 
 class Matrix {
@@ -68,7 +69,7 @@ public:
 	//friend std::strong_ordering operator<=>(const Matrix& m1, const Matrix& m2);
 
 	const int* operator[](Size index) const {
-		assert((index < m_rows) && m_data && "Matrix::operator[]");
+		if (!(index < m_rows)) throw OutOfRange("Matrix::operator[]: out of range in a row!");
 
 		return m_data + (index * m_columns);
 	}

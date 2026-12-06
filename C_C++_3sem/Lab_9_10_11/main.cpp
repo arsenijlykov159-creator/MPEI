@@ -61,8 +61,19 @@ int main() {
 	std::cout << (a5 != a6) << '\n';
 	//std::cout << (a5 > a6) << "\n\n";
 
-	a6[0][0] = 10;
-	a6[1][1] = 15;
+	try {
+		a6[0][0] = 10;
+		a6[100][1] = 15;
+	}
+	catch (const OutOfRange& error) {
+		std::cerr << error.what() << '\n';
+		std::exit(1);
+	}
+	catch (...) {
+		std::cerr << "Неизвестная ошибка!\n";
+		std::exit(2);
+	}
+	
 
 	std::cout << a6 << '\n';
 
