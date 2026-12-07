@@ -69,7 +69,7 @@ int main() {
 		m[0, 0] = 10;
 		m[1, 1] = 15;
 	}
-	catch (const OutOfRange& error) {
+	catch (const IBaseError& error) {
 		std::cerr << error.what() << '\n';
 		std::exit(1);
 	}
@@ -87,7 +87,7 @@ int main() {
 		std::cout << m + m << '\n';
 		std::cout << m - n << '\n';
 	}
-	catch (const WrongSize& error) {
+	catch (const IBaseError& error) {
 		std::cerr << error.what() << '\n';
 		std::exit(3);
 	}
