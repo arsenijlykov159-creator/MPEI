@@ -19,7 +19,7 @@ int main() {
 
 	setlocale(LC_ALL, "Russian");
 
-	Matrix a1{ 4, 5 };
+	/*Matrix a1{ 4, 5 };
 	std::cout << a1 << '\n';
 
 	Matrix a2{};
@@ -59,11 +59,15 @@ int main() {
 	//std::cout << (a5 < a6) << '\n';
 	std::cout << (a5 == a6) << '\n';
 	std::cout << (a5 != a6) << '\n';
-	//std::cout << (a5 > a6) << "\n\n";
+	//std::cout << (a5 > a6) << "\n\n";*/
+
+	Matrix m{ 2, 2 };
+	std::cout << "Введите матрицу 2 * 2:\n";
+	std::cin >> m;
 
 	try {
-		a6[0][0] = 10;
-		a6[100][1] = 15;
+		m[0, 0] = 10;
+		m[1, 1] = 15;
 	}
 	catch (const OutOfRange& error) {
 		std::cerr << error.what() << '\n';
@@ -75,13 +79,23 @@ int main() {
 	}
 	
 
-	std::cout << a6 << '\n';
+	std::cout << m << '\n';
 
-	a6 += 5;
-	std::cout << a6 << '\n';
+	Matrix n{ 1, 2 };
 
-	std::cout << a6 + a6 << '\n';
-	std::cout << a6 - a6 << '\n';
+	try {
+		std::cout << m + m << '\n';
+		std::cout << m - n << '\n';
+	}
+	catch (const WrongSize& error) {
+		std::cerr << error.what() << '\n';
+		std::exit(3);
+	}
+	catch (...) {
+		std::cerr << "Неизвестная ошибка!\n";
+		std::exit(4);
+	}
+	
 
 	return 0;
 }

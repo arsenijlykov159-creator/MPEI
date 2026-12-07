@@ -7,6 +7,8 @@
 #include <utility>
 #include <numeric>
 #include "OutOfRange.h"
+#include "WrongSize.h"
+
 
 
 class Matrix {
@@ -66,15 +68,18 @@ public:
 
 	friend bool operator==(const Matrix& m1, const Matrix& m2);
 
-	//friend std::strong_ordering operator<=>(const Matrix& m1, const Matrix& m2);
 
-	const int* operator[](Size index) const {
-		if (!(index < m_rows)) throw OutOfRange("Matrix::operator[]: out of range in a row!");
+	const int& operator[](Size row, Size column) const {
+		if (!(row < m_rows)) throw OutOfRange{ "Matrix::operator[]: out of range in a row!" };
+		if (!(column < m_columns)) throw OutOfRange{ "Matrix::operator[]: out of range in a column!" };
 
-		return m_data + (index * m_columns);
+		return m_data[row * m_columns + column];
+	}
+
+	int& operator[](Size row, Size column) {
+		return const_cast<int&>(std::as_const(*this)[row, column]);
 	}
 	
-	Data operator[](Size index) { return const_cast<Data>(std::as_const(*this)[index]); }
 
 	Matrix& operator+=(const Matrix& m);
 	Matrix& operator+=(int value);

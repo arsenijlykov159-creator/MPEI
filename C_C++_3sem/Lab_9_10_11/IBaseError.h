@@ -1,16 +1,17 @@
 #if !defined(IBASEERROR_H)
-#define IBASEERROR
+#define IBASEERROR_H
 
 
 
 class IBaseError {
 public:
-	virtual const char* what() const = 0;
+	virtual const char* what() const noexcept = 0;
 
-	~IBaseError() = default;
+	virtual ~IBaseError() = 0;
 };
 
-//IBaseError::~IBaseError() = default;
+
+inline IBaseError::~IBaseError() = default;
 
 
 #endif

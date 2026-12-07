@@ -138,6 +138,7 @@
     <ClInclude Include="IBaseError.h" />
     <ClInclude Include="Matrix.h" />
     <ClInclude Include="OutOfRange.h" />
+    <ClInclude Include="WrongSize.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

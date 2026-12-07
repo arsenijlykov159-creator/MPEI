@@ -15,7 +15,7 @@ Matrix::Matrix(const Matrix& matrix, int value) : m_rows{ matrix.m_rows }, m_col
 
 	for (Size i{ 0 }; i < m_rows; ++i) {
 		for (Size j{ 0 }; j < m_columns; ++j) {
-			(*this)[i][j] = matrix[i][j] + value;
+			(*this)[i, j] = matrix[i, j] + value;
 		}
 	}
 
@@ -64,7 +64,7 @@ std::istream& operator>>(std::istream& in, Matrix& matrix) {
 
 	for (Matrix::Size i{ 0 }; i < matrix.m_rows; ++i) {
 		for (Matrix::Size j{ 0 }; j < matrix.m_columns; ++j) {
-			in >> matrix[i][j];
+			in >> matrix[i, j];
 		}
 	}
 
@@ -79,7 +79,7 @@ std::ostream& operator<<(std::ostream& out, const Matrix& matrix) {
 
 	for (Matrix::Size i{ 0 }; i < matrix.m_rows; ++i) {
 		for (Matrix::Size j{ 0 }; j < matrix.m_columns; ++j) {
-			out << matrix[i][j] << ' ';
+			out << matrix[i, j] << ' ';
 		}
 		out << '\n';
 	}
@@ -143,7 +143,7 @@ bool operator==(const Matrix& m1, const Matrix& m2) {
 //}
 
 Matrix& Matrix::operator+=(const Matrix& m) {
-	assert(m_rows == m.m_rows && m_columns == m.m_columns && "Matrix::operator+=");
+	if ((m_rows != m.m_rows) || (m_columns != m.m_columns)) throw WrongSize{ "Matrix::operator+=(const Matrix&) / operator+/ operator-: matrix has different size" };
 	if (!m.m_data) return *this;
 
 	for (Size i{ 0 }; i < m_rows * m_columns; ++i) {
